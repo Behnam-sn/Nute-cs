@@ -11,7 +11,7 @@ public sealed class Song : IEquatable<Song>, IComparable<Song>
     public uint Track { get; }
     public uint Year { get; }
 
-    public Song(string path, string artist, string album, string title, uint year, uint track)
+    private Song(string path, string artist, string album, string title, uint year, uint track)
     {
         Path = path;
         Artist = artist;
@@ -21,7 +21,7 @@ public sealed class Song : IEquatable<Song>, IComparable<Song>
         Year = year;
     }
 
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         return Equals(obj as Song);
     }
@@ -55,12 +55,12 @@ public sealed class Song : IEquatable<Song>, IComparable<Song>
 
         if (Artist != other.Artist)
         {
-            return Artist.CompareTo(other.Artist);
+            return string.Compare(Artist, other.Artist, StringComparison.Ordinal);
         }
 
         if (Album != other.Album)
         {
-            return Album.CompareTo(other.Album);
+            return string.Compare(Album, other.Album, StringComparison.Ordinal);
         }
 
         if (Track < other.Track)
@@ -75,7 +75,7 @@ public sealed class Song : IEquatable<Song>, IComparable<Song>
 
         if (Title != other.Title)
         {
-            return Title.CompareTo(other.Title);
+            return string.Compare(Title, other.Title, StringComparison.Ordinal);
         }
 
         return 0;
@@ -83,12 +83,12 @@ public sealed class Song : IEquatable<Song>, IComparable<Song>
 
     public static Song Parse(string path)
     {
-        if (path is null || path is "" || path is " ")
+        if (string.IsNullOrEmpty(path) || path is " ")
         {
             throw new SongFilePathIsInvalidDomainException($"{path} is Not a Valid Path.");
         }
 
-        if (File.Exists(path) is false)
+        if (!File.Exists(path))
         {
             throw new SongFileNotExistDomainException($"{path} Doesn't Exist.");
         }
